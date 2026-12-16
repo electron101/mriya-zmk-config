@@ -412,7 +412,7 @@
 */
 
             bindings = <
-&kp TILDE  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5                     &kp NUMBER_6    &kp N7        &kp NUMBER_8  &kp N9     &kp N0     &kp RGUI
+&kp TILDE  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5                     &kp NUMBER_6    &kp N7        &kp NUMBER_8  &kp N9     &kp N0     &kp BACKSPACE
 &kp LCTRL  &kp F11       &kp F3        &kp F2        &kp F1        &kp K_CMENU                      &colon          &question     &kp STAR      &kp LPAR   &kp RPAR   &kp AMPS
 &kp LALT   &kp F12       &kp F6        &kp F5        &kp F4        &kp LG(SPACE)                    &kp BSLH        &lguillement  &rguillement  &lbracket  &rbracket  &kp CARET
                                                      &lt 3 TAB     &mt LSHFT SPACE  &trans  &trans  &mt RSHFT BSPC  &lt 3 DEL
