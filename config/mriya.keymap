@@ -16,15 +16,18 @@
 #define GAME   5
 
 &lt {
-    flavor = "balanced";
-    tapping-term-ms = <220>;
-    quick-tap-ms = <175>;
+    flavor = "tap-preferred";
+    tapping-term-ms = <200>;
+    quick-tap-ms = <150>;
+    require-prior-idle-ms = <120>;
+    retro-tap;
 };
 
 &mt {
-    flavor = "balanced";
-    tapping-term-ms = <280>;
-    quick-tap-ms = <175>;
+    flavor = "hold-preferred";
+    tapping-term-ms = <160>;
+    quick-tap-ms = <0>;
+    retro-tap;
 };
 
 / {
@@ -275,52 +278,22 @@
     combos {
         compatible = "zmk,combos";
 
-        combo_grave {
-            timeout-ms = <50>;
-            key-positions = <4 5>;
-            bindings = <&kp GRAVE>;
-        };
-
-        combo_esc_right {
-            timeout-ms = <50>;
-            key-positions = <31 32>;
-            bindings = <&kp ESC>;
-        };
-
-        combo_comma {
-            timeout-ms = <50>;
-            key-positions = <15 16>;
-            bindings = <&numcomma>;
-        };
-
         combo_left_brace {
             timeout-ms = <50>;
             key-positions = <19 20>;
             bindings = <&kp LEFT_BRACKET>;
         };
 
-        combo_esc_left {
-            timeout-ms = <50>;
-            key-positions = <27 28>;
-            bindings = <&kp ESC>;
-        };
-
-        combo_equal {
+        combo_minus {
             timeout-ms = <50>;
             key-positions = <3 4>;
-            bindings = <&kp EQUAL>;
+            bindings = <&kp MINUS>;
         };
 
-        combo_lsqbracket {
-            timeout-ms = <50>;
-            key-positions = <20 21>;
-            bindings = <&lsqbracket>;
-        };
-
-        combo_rsqbracket {
+        combo_right_PARENTHESIS {
             timeout-ms = <50>;
             key-positions = <32 33>;
-            bindings = <&rsqbracket>;
+            bindings = <&kp RIGHT_PARENTHESIS>;
         };
 
         combo_left_PARENTHESIS {
@@ -352,9 +325,19 @@
             key-positions = <20 21>;
         };
 
-        test {
-            bindings = <&rbracket>;
-            key-positions = <33 32>;
+        combo_equal {
+            bindings = <&kp EQUAL>;
+            key-positions = <7 8>;
+        };
+
+        combo_backslash {
+            bindings = <&lt 2 NON_US_BACKSLASH>;
+            key-positions = <30 31>;
+        };
+
+        combo_lang {
+            bindings = <&kp LS(LEFT_ALT)>;
+            key-positions = <19 21>;
         };
     };
 };
@@ -384,10 +367,10 @@
 */
 
             bindings = <
-&kp TAB            &kp Q       &kp W  &kp E  &kp R           &kp T                                        &kp Y        &kp U            &kp I      &kp O    &kp P                 &kp LBKT
-&mt LSHIFT ESCAPE  &mt LGUI A  &kp S  &kp D  &mt LEFT_ALT F  &kp G                                        &kp H        &mt RIGHT_ALT J  &kp K      &kp L    &mt RIGHT_SHIFT SEMI  &kp SQT
-&kp BSLH           &kp Z       &kp X  &kp C  &kp V           &kp B                                        &kp N        &kp M            &kp COMMA  &kp DOT  &kp FSLH              &lt 4 DEL
-                                             &kp LEFT_ALT    &mt LCTRL SPACE  &lt 1 BACKSPACE  &lt 1 RET  &lt 1 SPACE  &kp RIGHT_ALT
+&kp TAB         &kp Q       &kp W  &kp E  &kp R           &kp T                                        &kp Y        &kp U            &kp I      &kp O    &kp P                 &kp LBKT
+&mt LSHIFT ESC  &mt LGUI A  &kp S  &kp D  &mt LEFT_ALT F  &kp G                                        &kp H        &mt RIGHT_ALT J  &kp K      &kp L    &mt RIGHT_SHIFT SEMI  &kp SQT
+&kp BSLH        &kp Z       &kp X  &kp C  &kp V           &kp B                                        &kp N        &kp M            &kp COMMA  &kp DOT  &kp FSLH              &lt 4 DEL
+                                          &kp LEFT_ALT    &mt LCTRL SPACE  &lt 1 BACKSPACE  &lt 1 RET  &lt 1 SPACE  &kp RIGHT_ALT
             >;
         };
 
